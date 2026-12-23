@@ -20,3 +20,6 @@ dist/
 recordings/
 *.wav
 *.webm
+
+# Local migration backup. GitHub Issues is authoritative.
+/.scratch/voice-agent-foundation/issues/
