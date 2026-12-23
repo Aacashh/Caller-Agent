@@ -1,0 +1,22 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local dependencies and build output
+.venv/
+__pycache__/
+.pytest_cache/
+node_modules/
+dist/
+
+# Private demo artifacts
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+recordings/
+*.wav
+*.webm
