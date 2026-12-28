@@ -153,6 +153,18 @@ export function LiveCallTab({
   const settingsId = useId();
   const isLive = phase === "live";
 
+  const callerCue = useMemo(() => {
+    for (let i = events.length - 1; i >= 0; i--) {
+      const e = events[i];
+      if (e.session_id !== sessionId || !e.turn_id) continue;
+      if (e.type === "stt.final" || e.type === "llm.reply_text") {
+        const { tone, intent } = e.payload;
+        if (typeof tone === "string" && typeof intent === "string") return intent + " · " + tone;
+      }
+    }
+    return null;
+  }, [events, sessionId]);
+
   const latestDecision = useMemo(() => {
     for (let i = events.length - 1; i >= 0; i -= 1) {
       const ev = events[i];
@@ -507,6 +519,7 @@ export function LiveCallTab({
           <section className="studio-card transcript-card" aria-labelledby="live-transcript-heading">
             <div className="panel-header-row">
               <h2 className="panel-title" id="live-transcript-heading">Live Transcript</h2>
+              {callerCue && <span className="muted-text">Estimated intent and tone · {callerCue}</span>}
               <span className="muted-text">{messages.length} {messages.length === 1 ? "message" : "messages"}</span>
             </div>
 

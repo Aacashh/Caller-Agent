@@ -39,6 +39,21 @@ VALID_SIMULATED_CHALLENGES: frozenset[str] = frozenset(
 
 # Source-backed demo knowledge seed derived directly from SPEC.md.
 VELORA_KNOWLEDGE_SEED: dict[str, dict[str, Any]] = {
+    "app_access": {
+        "source_id": "velora-app-access-v1",
+        "topic": "app_access",
+        "category": "support",
+        "title": "App access",
+        "review_status": "synthetic",
+        "product_scope": "velora_cash",
+        "version": KNOWLEDGE_VERSION,
+        "source_urls": ["https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"],
+        "guidance": {
+            "en-IN": "Please restart the demo app. If it still fails, tell me the error without sharing passwords or codes.",
+            "hi-IN": "डेमो ऐप फिर से खोलें। समस्या रहे तो पासवर्ड या कोड बताए बिना त्रुटि का संदेश बताइए।",
+            "hi-Latn": "Demo app dobara kholiye. Agar problem rahe, password ya code ke bina error message batayein.",
+        },
+    },
     "emi_reconciliation": {
         "source_id": "velora-seed-emi-reconciliation",
         "topic": "emi_reconciliation",

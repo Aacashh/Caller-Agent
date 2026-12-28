@@ -2,7 +2,9 @@
 import argparse
 import asyncio
 import json
+import sys
 import time
+from threading import Timer
 
 from fastapi.testclient import TestClient
 
@@ -13,6 +15,27 @@ from app.contracts.audio_frame import AudioDirection, AudioFrame, AudioFrameFlag
 from app.contracts.session import AudioFormat
 from app.main import create_app
 from app.voice_catalog import local_dir, model_blocker
+
+
+def peak_rss_mib():
+    """Peak working set of the process hosting both speech engines."""
+    if sys.platform == "win32":
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("faults", wintypes.DWORD),
+                        ("peak", ctypes.c_size_t), ("rest", ctypes.c_size_t * 7)]
+
+        counters = Counters()
+        size = ctypes.sizeof(counters)
+        if not ctypes.windll.psapi.GetProcessMemoryInfo(
+            ctypes.c_void_p(-1), ctypes.byref(counters), size
+        ):
+            raise ctypes.WinError()
+        return counters.peak / (1024 ** 2)
+    import resource
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / (1024 ** 2 if sys.platform == "darwin" else 1024)
 
 
 async def make_clip(long_query):
@@ -49,7 +72,13 @@ def trial(client, mid, clip, pause):
             ws.send_bytes(encode_audio_frame(AudioFrame(
                 AudioDirection.INBOUND, i // 640 + 1, 0, i // 2, audio[i:i + 640], AudioFrameFlags.SYNTHETIC,
             )))
-        ws.send_json({"type": "session.end", "reason": "hangup"})
+        def hangup():
+            ws.send_json({"type": "session.end", "reason": "hangup"})
+
+        timeout = Timer(45, hangup)
+        timeout.daemon = True
+        timeout.start()
+        commit = None
         partials = 0
         while True:
             msg = ws.receive()
@@ -62,13 +91,16 @@ def trial(client, mid, clip, pause):
             if kind == "stt.final":
                 print(mid, "partials", partials, "May", "may" in (data["text"] or "").lower(),
                       "finalize ms", data["finalize_ms"], "reuse", data["metadata"].get("reused_pause", False))
-            if kind == "tts.first_audio_received":
+            if kind == "tts.first_audio_received" and commit is not None:
+                timeout.cancel()
+                hangup()
                 print("first PCM ms from commit", round(event["monotonic_offset_ms"] - commit))
             if kind == "turn.ended":
                 commit = event["monotonic_offset_ms"]
             if kind == "error":
                 print(data.get("code"))
             if kind == "session.ended":
+                timeout.cancel()
                 break
 
 
@@ -77,12 +109,12 @@ if __name__ == "__main__":
     parser.add_argument("--long-query", action="store_true")
     parser.add_argument("--pause", type=int, default=450)
     parser.add_argument("--trials", type=int, default=3)
+    parser.add_argument("--size", choices=["tiny", "base-en", "small"])
     args = parser.parse_args()
     settings = Settings()
-    LocalWhisperSTTAdapter("tiny", local_dir("local-whisper-tiny")).preload()
     clip = asyncio.run(make_clip(args.long_query))
     with TestClient(create_app(settings=settings)) as client:
-        for size in ("tiny", "base-en", "small"):
+        for size in ([args.size] if args.size else ("tiny", "base-en", "small")):
             mid = f"local-whisper-{size}"
             if model_blocker(mid, settings):
                 print(mid, "unavailable")
@@ -90,3 +122,4 @@ if __name__ == "__main__":
             LocalWhisperSTTAdapter(size, local_dir(mid)).preload()
             for _ in range(args.trials):
                 trial(client, mid, clip, args.pause)
+    print("Peak working set MiB", round(peak_rss_mib()))

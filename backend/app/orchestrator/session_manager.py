@@ -3584,6 +3584,8 @@ class CallOrchestrator:
         self._just_committed_snapshot = None
         self._just_committed_gen = None
 
+        # Publish once even when the socket drops during the final send.
+        self._state = "ended"
         event = await self._emit(
             source="orchestrator",
             event_type="session.ended",
@@ -3630,7 +3632,6 @@ class CallOrchestrator:
                 "timing_note": TIMING_NOTE_DESCRIPTIVE,
             },
         )
-        self._state = "ended"
         return event
 
 

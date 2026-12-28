@@ -122,7 +122,7 @@ EMI_TOOL_DEFINITIONS: tuple[dict[str, Any], ...] = (
             "name": "lookup_policy_guidance",
             "description": (
                 "Retrieve source-backed Velora Finserve guidance (reconciliation, KFS charges, "
-                "loan application steps, refund uncertainty, grievance escalation)."
+                "app access, loan application steps, refund uncertainty, grievance escalation)."
             ),
             "parameters": {
                 "type": "object",
@@ -132,6 +132,7 @@ EMI_TOOL_DEFINITIONS: tuple[dict[str, Any], ...] = (
                         "enum": [
                             "emi_reconciliation",
                             "grievance_escalation",
+                            "app_access",
                             "loan_application",
                             "charges_kfs",
                             "refund_date",

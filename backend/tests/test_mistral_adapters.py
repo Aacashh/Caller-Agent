@@ -66,7 +66,7 @@ async def test_mistral_dialogue_language_prompt_and_tool_usage(model, caller, sp
     response = await adapter.respond(DialogueTurnContext("synthetic-session", "turn-one", caller))
     assert response.text == spoken
     assert response.language == language
-    assert response.prompt_version == PROMPT_VERSION == "emi-support-v9"
+    assert response.prompt_version == PROMPT_VERSION == "emi-support-v10"
     assert response.tool_events[0]["reason"] == "verification_required"
     assert response.metadata["usage"] == {
         "prompt_tokens": 200, "completion_tokens": 40, "total_tokens": 240,

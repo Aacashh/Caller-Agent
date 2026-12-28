@@ -458,3 +458,25 @@ async def test_active_listening_backchannel_event_emits_once_on_long_pause():
     assert bc_events[0].payload["kind"] == "listening"
     assert orch.active_turn_id is not None
     await orch.end_session()
+
+
+@pytest.mark.asyncio
+async def test_repeated_policy_lookup_stops_with_grounded_answer():
+    from app.adapters.dialogue.mistral import MistralDialogueAdapter
+    from app.adapters.protocols import DialogueTurnContext
+
+    rounds = []
+
+    async def repeat(url, headers, payload, timeout):
+        rounds.append(len(payload["messages"]))
+        assert "app_access" in payload["messages"][0]["content"]
+        return {"choices": [{"message": {"tool_calls": [{"id": "lookup", "function": {
+            "name": "lookup_policy_guidance", "arguments": {"topic": "app_access", "language": "en-IN"}
+        }}]}}]}
+
+    adapter = MistralDialogueAdapter(api_key="synthetic", http_post=repeat)
+    reply = await adapter.respond(DialogueTurnContext(
+        session_id="demo", turn_id="a", user_text="I can't log in", language="en-IN"))
+    assert len(rounds) == 2
+    assert len(reply.tool_events) == 1
+    assert "restart the demo app" in reply.text

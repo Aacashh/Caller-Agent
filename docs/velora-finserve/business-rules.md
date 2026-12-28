@@ -2,6 +2,10 @@
 
 Velora Finserve and its borrowers are fictional. Use only the supplied demo identities and code words.
 
+## App access
+
+For a login failure or crash, suggest restarting the demo app. Ask only for a non-sensitive error description if the issue persists. Give a request for human support priority.
+
 ## Applications and charges
 
 Walk through identity checks, offer review, the Key Fact Statement (KFS), AutoPay and signing in the simulated app. Defer to the sample offer for eligibility and charges. Never promise approval or a payout date.

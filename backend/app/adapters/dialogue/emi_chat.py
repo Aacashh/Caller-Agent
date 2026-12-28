@@ -362,6 +362,7 @@ class EMIChatDialogueAdapter:
                 await on_sentence(prefix, lang)
                 committed = prefix
 
+        previous_policy_args = None
         for _round in range(self._max_tool_rounds):
             if sensitive_detected:
                 break
@@ -424,12 +425,20 @@ class EMIChatDialogueAdapter:
                 if not isinstance(parsed_args, dict):
                     parsed_args = {}
 
+                # Only short-circuit a repeated read with no intervening action.
+                if (tool_name == "lookup_policy_guidance" and len(tool_calls) == 1
+                        and len(tool_results) == 1 and parsed_args == previous_policy_args):
+                    reply_text = tool_results[0].result["guidance_text"]
+                    break
+
                 exec_res = self._executor.execute(
                     tool_name,
                     parsed_args,
                     turn_sensitive_credential_detected=sensitive_detected,
                     backend_consent_verified=backend_consent_verified,
                 )
+                if tool_name == "lookup_policy_guidance" and exec_res.status == "ok":
+                    previous_policy_args = parsed_args
                 tool_results.append(exec_res)
                 round_executions.append((tool_name, parsed_args, exec_res))
                 messages.append(
@@ -441,6 +450,8 @@ class EMIChatDialogueAdapter:
                     }
                 )
 
+            if reply_text:
+                break
             if on_tool_call is not None and not tool_status_sent and not sensitive_detected and not committed:
                 for t_name, t_args, t_res in round_executions:
                     status_text = build_tool_status_phrase(t_name, t_args, t_res, lang)

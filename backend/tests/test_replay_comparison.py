@@ -85,7 +85,7 @@ def _make_client(
 def test_prompt_variants_registry_and_writing_for_agents_contracts() -> None:
     variants = list_prompt_variants()
     ids = {v["prompt_version"] for v in variants}
-    assert PROMPT_VARIANT_PRODUCTION == PROMPT_VERSION == "emi-support-v9"
+    assert PROMPT_VARIANT_PRODUCTION == PROMPT_VERSION == "emi-support-v10"
     assert PROMPT_VARIANT_CONCISE_PARAPHRASE in ids
     assert PROMPT_VARIANT_WRONG_MONTH_CONTROL in ids
 

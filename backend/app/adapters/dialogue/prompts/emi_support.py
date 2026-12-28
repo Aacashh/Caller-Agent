@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-PROMPT_VERSION = "emi-support-v9"
+PROMPT_VERSION = "emi-support-v10"
 
 CALL_OPENINGS = {
     "inbound": "Welcome to Velora Finserve's simulated support line. How can I help you today?",
@@ -168,10 +168,12 @@ BRANCH_CONTRACTS: tuple[BranchContract, ...] = (
     BranchContract(
         name="out_of_scope_uncertainty",
         trigger=(
-            "Caller asks about loan applications, eligibility, charges, refund dates, "
+            "Caller asks about app access, loan applications, eligibility, charges, refund dates, "
             "formal escalation timelines, or facts outside the fixture/knowledge seed."
         ),
         action=(
+            "For a human request look up grievance_escalation. For login or crashes look up app_access "
+            "before discussing an application. Give one troubleshooting step and never ask for credentials. "
             "Call lookup_policy_guidance, state clearly what is unconfirmed or depends on "
             "the in-app offer/KFS, and invite returning to the open EMI dispute if active."
         ),

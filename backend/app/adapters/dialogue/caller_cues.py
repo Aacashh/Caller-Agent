@@ -2,17 +2,25 @@
 import re
 
 _RULES = [
-    ("frustrated", r"angry|furious|frustrated|fed up|ridiculous|unacceptable|useless|sue you|what the hell|bakwas|pareshan|gussa|बकवास|परेशान|गुस्सा|तंग आ"),
+    ("frustrated", r"angry|furious|frustrated|frustrating|annoyed|fed up|ridiculous|unacceptable|useless|sue you|what the hell|bakwas|pareshan|gussa|बकवास|परेशान|गुस्सा|तंग आ"),
     ("worried", r"worried|scared|anxious|afraid|dar lag|chinta|चिंता|डर"),
     ("confused", r"confused|don['’]t understand|what does|what is happening|kya chal raha|samajh nahi|क्या चल रहा|समझ नहीं"),
     ("appreciative", r"thank you|thanks|shukriya|dhanyavaad|धन्यवाद|शुक्रिया"),
 ]
 _CUES = [(label, re.compile(r"(?<!\w)(?:" + pattern + r")(?!\w)", re.I)) for label, pattern in _RULES]
+APP_ACCESS = re.compile(
+    r"\b(?:log[ -]?in|sign[ -]?in)\b|(?:\bapp\b|ऐप).{0,24}"
+    r"(?:crash|won['’]?t open|not (?:open|work)|open nahi|nahi khul|नहीं खुल|खुल नहीं)", re.I
+)
+HUMAN_SUPPORT = re.compile(r"\b(?:human|supervisor|agent|representative|operator|insaan)\b|talk to a person|इंसान", re.I)
 _INTENTS = [
+    ("human support", HUMAN_SUPPORT.pattern),
+    ("app access", APP_ACCESS.pattern),
     ("complaint", r"complain(?:t)?|grievance|shikayat|शिकायत"),
-    ("human support", r"human|supervisor|talk to a person|insaan|इंसान"),
-    ("app access", r"log ?in|app (?:is|won|not|खोल|नहीं|nahi)"),
-    ("payment dispute", r"debited|overdue|double payment|कट गई|कट गया|kat gayi"),
+    ("loan application", r"\b(?:apply|application|eligibility|eligible|new loan)\b|नया\s*लोन|आवेदन|पात्रता"),
+    ("fees", r"\b(?:fees?|charges?|kfs|penalty)\b|शुल्क|जुर्माना"),
+    ("refund", r"\brefunds?\b|रिफंड"),
+    ("payment dispute", r"debit(?:ed)?|payment missing|payment is missing|overdue|double payment|कट गई|कट गया|kat gayi"),
 ]
 STYLE = {
     "frustrated": ("I’m sorry this has been frustrating.", "इस परेशानी के लिए माफ़ कीजिए।", "Acknowledge the inconvenience once, skip the greeting and give one concrete next step."),
@@ -22,11 +30,14 @@ STYLE = {
 }
 
 
+_INTENTS = [(label, re.compile(pattern, re.I)) for label, pattern in _INTENTS]
+
+
 def signals(text):
     text = text or ""
     cues = re.sub(r"\b(?:not|never|isn['’]t)\s+(?:angry|worried|frustrated|confused)\b", "", text, flags=re.I)
     tone = next((label for label, pattern in _CUES if pattern.search(cues)), "neutral")
-    intent = next((label for label, pattern in _INTENTS if re.search(pattern, text, re.I)), "other")
+    intent = next((label for label, pattern in _INTENTS if pattern.search(text)), "other")
     return {"tone": tone, "intent": intent}
 
 

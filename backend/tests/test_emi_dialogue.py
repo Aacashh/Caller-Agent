@@ -75,7 +75,7 @@ def test_prompt_versions_and_branch_contracts() -> None:
         "complaint_confirmed",
         "out_of_scope_uncertainty",
     }
-    assert PROMPT_VERSION == "emi-support-v9"
+    assert PROMPT_VERSION == "emi-support-v10"
     assert TOOL_SCHEMA_VERSION == "emi-tools-v1"
     assert KNOWLEDGE_VERSION == "velora-seed-v1"
     assert BRANCH_NAMES == expected

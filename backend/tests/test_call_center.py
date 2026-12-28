@@ -123,3 +123,21 @@ def test_linked_inbound_demo_requires_consent_but_no_spoken_challenge():
             assert "code word" not in first["text"]
             ws.send_json({"type": "turn.text", "text": "Yes, please file the complaint."})
             assert reply(ws)["confirmed_demo_reference"].startswith("DEMO-EMI-202605-")
+
+
+@pytest.mark.asyncio
+async def test_final_transport_disconnect_does_not_reopen_session():
+    from app.contracts.events import SessionStartRequest
+    from app.orchestrator.session_manager import CallOrchestrator
+
+    class DisconnectOnEnd:
+        async def send_event(self, event):
+            if event.type == "session.ended":
+                raise ConnectionError("disconnected")
+
+    call = CallOrchestrator(transport=DisconnectOnEnd())
+    await call.start_session(SessionStartRequest(type="session.start"))
+    with pytest.raises(ConnectionError):
+        await call.end_session()
+    assert call.state == "ended"
+    assert sum(e.type == "session.ended" for e in call.event_bus.history) == 1

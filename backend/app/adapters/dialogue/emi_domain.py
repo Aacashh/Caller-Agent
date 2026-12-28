@@ -9,6 +9,7 @@ from __future__ import annotations
 import re
 from typing import Literal
 
+from app.adapters.dialogue.caller_cues import APP_ACCESS, HUMAN_SUPPORT
 from app.redaction import REDACTED_VALUE, redact_text
 
 DetectedLanguage = Literal["en-IN", "hi-IN", "hi-Latn"]
@@ -212,8 +213,12 @@ def classify_consent_intent(text: str) -> ConsentIntent:
 
 def classify_out_of_scope_topic(text: str) -> str | None:
     lower = text.lower()
+    if HUMAN_SUPPORT.search(text):
+        return "grievance_escalation"
+    if APP_ACCESS.search(text):
+        return "app_access"
     if re.search(
-        r"(?:\bloan\s+(?:apply|application|eligibility|approval|offer)\b|"
+        r"(?:\beligible for (?:a )?loan\b|\bloan\s+(?:apply|application|eligibility|approval|offer)\b|"
         r"\bnew\s+loan\b|\bapproval\s+(?:pakka|guaranteed)\b|\bapply\b|"
         r"नया\s*लोन|लोन\s*आवेदन|पात्रता|अप्रूवल|मंजूरी)",
         lower,

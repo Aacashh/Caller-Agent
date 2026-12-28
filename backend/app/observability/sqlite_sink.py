@@ -8,6 +8,7 @@ Raw audio and credentials are strictly excluded before persistence.
 from __future__ import annotations
 
 import json
+import logging
 import sqlite3
 import threading
 from collections.abc import Callable
@@ -292,6 +293,8 @@ class SQLiteEventStore:
                 "turn_id": t["turn_id"],
                 "trace_id": t["trace_id"],
                 "duration_ms": t["duration_ms"],
+                "tone": t["tone"],
+                "intent": t["intent"],
                 "stt_preview": t["stt_preview"],
                 "reply_preview": t["reply_preview"],
                 "event_count": t["event_count"],
@@ -324,8 +327,7 @@ class SQLiteEventStore:
             with self.trace_log_path.open("a", encoding="utf-8") as fh:
                 fh.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
         except OSError:
-            # Never stall/crash live calls if local trace log append fails.
-            pass
+            logging.getLogger(__name__).warning("Trace summary unavailable. Events retained in SQLite.")
 
     def _upsert_session_locked(self, event: CallEvent, safe_payload: dict[str, Any]) -> None:
         mode = safe_payload.get("mode") if event.type == "session.started" else None
@@ -812,8 +814,12 @@ class SQLiteEventStore:
             exp = exports_by_trace.get(model["trace_id"])
             stt_preview = None
             reply_preview = None
+            tone = intent = None
             for ev in t_events:
                 payload = ev.get("payload") or {}
+                if ev["type"] in {"stt.final", "llm.reply_text"}:
+                    tone = payload.get("tone") or tone
+                    intent = payload.get("intent") or intent
                 if ev["type"] in {"stt.final", "turn.input_text"} and payload.get("text"):
                     stt_preview = str(payload["text"])
                 elif ev["type"] == "llm.reply_text" and payload.get("text"):
@@ -837,6 +843,8 @@ class SQLiteEventStore:
                     "event_count": len(t_events),
                     "evidence_counts": model["evidence_counts"],
                     "unavailable_reasons": model["unavailable_reasons"],
+                    "tone": tone,
+                    "intent": intent,
                     "stt_preview": stt_preview,
                     "reply_preview": reply_preview,
                 }
