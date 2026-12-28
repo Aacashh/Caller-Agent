@@ -20,6 +20,14 @@ dist/
 recordings/
 *.wav
 *.webm
+/backend/data/
+/backend/models/
+/.scratch/studio-checks/
+/.scratch/*-results.txt
 
 # Local migration backup. GitHub Issues is authoritative.
 /.scratch/voice-agent-foundation/issues/
+
+# Local production files and scratch space
+/demo_vids/
+/.scratch/

@@ -1,0 +1,236 @@
+.replay-card {
+  margin-top: 18px;
+}
+
+.replay-header-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.replay-snapshot-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #0e1523;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.replay-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+  flex: 1 1 240px;
+}
+
+.replay-actions-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.replay-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: #0b1220;
+  border: 1px dashed #2e4061;
+}
+
+.replay-form-full {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 780px) {
+  .replay-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+.replay-input,
+.replay-textarea {
+  background: #0e1523;
+  color: #e6edf7;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.replay-textarea {
+  min-height: 60px;
+  resize: vertical;
+}
+
+.replay-controls-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) minmax(180px, 230px) auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 14px;
+}
+
+@media (max-width: 1080px) {
+  .replay-controls-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.replay-snapshot-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.replay-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #0e1523;
+  border: 1px solid var(--border);
+  margin: 12px 0;
+}
+
+.replay-divergence-box {
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  background: #0c1424;
+}
+
+.replay-divergence-fail {
+  border-color: #991b1b;
+  background: #281014;
+  color: #fecaca;
+}
+
+.replay-divergence-wording {
+  border-color: #1e4d6b;
+  background: #0b2030;
+  color: #bae6fd;
+}
+
+.replay-divergence-none {
+  border-color: #166534;
+  background: #0a2417;
+  color: #bbf7d0;
+}
+
+.replay-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .replay-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.replay-run-col {
+  background: #0b1220;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.replay-run-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.replay-reply-box {
+  background: #0e1729;
+  border: 1px solid #1f2e4a;
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.replay-tool-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.replay-tool-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  background: #0f1829;
+  font-size: 11px;
+}
+
+.replay-tool-divergent {
+  border-color: #ef4444;
+  background: #2b1214;
+}
+
+.replay-tool-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.replay-reason-list {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+
+.replay-check-pass {
+  color: #86efac;
+}
+
+.replay-check-fail {
+  color: #fca5a5;
+}
+
+.replay-invariants-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+  font-family: var(--mono);
+}
+
+.replay-badge-test {
+  color: #fde68a;
+  border-color: #92400e;
+  background: #2a1d0c;
+}

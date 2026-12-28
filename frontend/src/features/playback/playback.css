@@ -1,0 +1,188 @@
+/* Ticket #3: scoped styles for playback timing separation and TTS synthesis controls */
+
+.pill-pb-synthesizing {
+  color: #fde68a;
+  border-color: #92400e;
+  background: #2b1f09;
+}
+
+.pill-pb-error {
+  color: #fecaca;
+  border-color: #7f1d1d;
+  background: #2b1214;
+}
+
+.timing-section {
+  margin-top: 12px;
+  padding: 11px 12px;
+  border-radius: 10px;
+  border: 1px solid #26344f;
+  background: #0e1523;
+}
+
+.timing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: #cbd5e1;
+}
+
+.timing-distinction-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #7dd3fc;
+  border: 1px solid #1e4d6b;
+  border-radius: 999px;
+  padding: 2px 7px;
+  background: #0c2235;
+}
+
+.timing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.timing-card {
+  background: #131b2b;
+  border: 1px solid #22304a;
+  border-radius: 8px;
+  padding: 8px 10px;
+}
+
+.timing-card-received {
+  border-color: #1e4d6b;
+}
+
+.timing-card-rendered {
+  border-color: #166534;
+}
+
+.timing-label {
+  display: block;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8ea0bf;
+}
+
+.timing-value {
+  display: block;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  margin: 2px 0;
+  color: #e6edf7;
+}
+
+.timing-delta {
+  display: block;
+  font-size: 11px;
+  color: #93c5fd;
+}
+
+.timing-caption {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: #8ea0bf;
+  line-height: 1.4;
+}
+
+.tts-meta-row {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+  font-size: 11px;
+  color: #8ea0bf;
+}
+
+.tts-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.tts-field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.tts-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #8ea0bf;
+}
+
+.tts-input,
+.tts-textarea {
+  width: 100%;
+  background: #0e1523;
+  color: #e6edf7;
+  border: 1px solid #26344f;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 12px;
+  font-family: inherit;
+}
+
+.tts-textarea {
+  resize: vertical;
+  min-height: 68px;
+  line-height: 1.45;
+}
+
+.tts-sample-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tts-sample-btn {
+  border: 1px solid #26344f;
+  background: #0e1523;
+  color: #cbd5e1;
+  border-radius: 7px;
+  padding: 5px 9px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.tts-sample-btn-active {
+  border-color: #38bdf8;
+  color: #e0f2fe;
+  background: #0c2740;
+}
+
+.tts-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.tts-readiness-note {
+  margin: 0 0 10px;
+  font-size: 11px;
+  color: #fde68a;
+  background: #231b0b;
+  border: 1px solid #78350f;
+  border-radius: 8px;
+  padding: 7px 10px;
+}
+
+.tts-readiness-ok {
+  color: #86efac;
+  background: #0b2618;
+  border-color: #166534;
+}

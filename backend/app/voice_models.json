@@ -1,0 +1,110 @@
+{
+  "version": "2026-12-26",
+  "units": {
+    "stt": "minute",
+    "llm": "million tokens",
+    "tts": "1,000 characters"
+  },
+  "currencies": {
+    "mistral": "USD",
+    "sarvam": "INR"
+  },
+  "models": {
+    "saaras-v4": { "stage": "stt", "provider": "sarvam", "label": "Saaras v4", "rate": 0.49 },
+    "sarvam-105b-conversations": { "stage": "llm", "provider": "sarvam", "label": "Sarvam 105B", "rate": 10, "cached": 0.25, "output": 25 },
+    "bulbul-v4-flash": { "stage": "tts", "provider": "sarvam", "label": "Bulbul v4 Flash", "rate": 2 },
+    "voxtral-mini-transcribe-3-1": { "stage": "stt", "provider": "mistral", "label": "Voxtral Mini 3.1", "rate": 0.0035 },
+    "voxtral-small-transcribe-3-1": { "stage": "stt", "provider": "mistral", "label": "Voxtral Small 3.1", "rate": 0.004 },
+    "voxtral-mini-transcribe-realtime-3-1": { "stage": "stt", "provider": "mistral", "label": "Voxtral Realtime 3.1", "rate": 0.008 },
+    "mistral-5-0-nano": { "stage": "llm", "provider": "mistral", "label": "Mistral 5 Nano", "rate": 0.105, "cached": 0.0125, "output": 0.3 },
+    "mistral-5-0-flash": { "stage": "llm", "provider": "mistral", "label": "Mistral 5 Flash", "rate": 0.21, "cached": 0.025, "output": 0.6 },
+    "mistral-small-2603": { "stage": "llm", "provider": "mistral", "label": "Mistral Small 4", "rate": 0.15, "cached": 0.15, "output": 0.6 },
+    "mistral-large-4-0": { "stage": "llm", "provider": "mistral", "label": "Mistral Large 4", "rate": 0.7, "cached": 0.07, "output": 2.1 },
+    "voxtral-mini-tts-3-1": { "stage": "tts", "provider": "mistral", "label": "Voxtral Mini 3.1", "rate": 0.013 },
+    "qwen3:0.6b": { "stage": "llm", "provider": "local", "label": "Ollama · Qwen3 0.6B" },
+    "qwen3.5:4b": { "stage": "llm", "provider": "local", "label": "Ollama · Qwen3.5 4B" },
+    "local-whisper-tiny": { "stage": "stt", "provider": "local", "label": "Whisper Tiny · 39M · Fastest" },
+    "local-whisper-base": { "stage": "stt", "provider": "local", "label": "Whisper Base · 74M" },
+    "local-whisper-base-en": { "stage": "stt", "provider": "local", "label": "Whisper Base.en · English only" },
+    "local-sravaani-15": { "stage": "stt", "provider": "local", "label": "SraVaani 1.5 · Hindi + English" },
+    "local-whisper-small": { "stage": "stt", "provider": "local", "label": "Whisper Small · 244M · Best EN/HI" },
+    "local-dhvaani": { "stage": "tts", "provider": "local", "label": "DhVaani 0.5 · Noncommercial" },
+    "local-piper": { "stage": "tts", "provider": "local", "label": "Piper · Lessac / Pratham" },
+    "local-kokoro": { "stage": "tts", "provider": "local", "label": "Kokoro 82M · Hindi / English" },
+    "local-pocket-indian-english": { "stage": "tts", "provider": "local", "label": "Pocket TTS · Indian English" },
+    "fixture-saaras-v4": { "stage": "stt", "provider": "fixture", "label": "Sample transcript" },
+    "noop-local": { "stage": "stt", "provider": "fixture", "label": "Text only" },
+    "scripted-emi-local": { "stage": "llm", "provider": "fixture", "label": "Scripted EMI" },
+    "canned-local": { "stage": "llm", "provider": "fixture", "label": "Test reply" },
+    "fixture-bulbul-v4": { "stage": "tts", "provider": "fixture", "label": "Sample audio" },
+    "canned-pcm-local": { "stage": "tts", "provider": "fixture", "label": "Test chime" }
+  },
+  "pipelines": {
+    "in-fixture-offline": [
+      "Offline demo",
+      "fixture-saaras-v4",
+      "scripted-emi-local",
+      "fixture-bulbul-v4"
+    ],
+    "in-sarvam-live": [
+      "Sarvam",
+      "saaras-v4",
+      "sarvam-105b-conversations",
+      "bulbul-v4-flash"
+    ],
+    "mistral-voice": [
+      "Mistral",
+      "voxtral-mini-transcribe-3-1",
+      "mistral-5-0-flash",
+      "voxtral-mini-tts-3-1"
+    ],
+    "mistral-realtime": [
+      "Mistral Realtime",
+      "voxtral-mini-transcribe-realtime-3-1",
+      "mistral-5-0-nano",
+      "voxtral-mini-tts-3-1"
+    ],
+    "mixed-india": [
+      "Sarvam speech + Mistral",
+      "saaras-v4",
+      "mistral-large-4-0",
+      "bulbul-v4-flash"
+    ],
+    "local-speech": [
+      "Local speech + Mistral",
+      "local-whisper-tiny",
+      "mistral-small-2603",
+      "local-kokoro"
+    ],
+    "local-piper-fast": [
+      "Local · Qwen3 + Piper",
+      "local-whisper-tiny",
+      "qwen3:0.6b",
+      "local-piper"
+    ],
+    "local-pocket": [
+      "Local · Qwen3 + Pocket Indian English",
+      "local-whisper-tiny",
+      "qwen3:0.6b",
+      "local-pocket-indian-english"
+    ],
+    "local-qwen-fast": [
+      "Local · Qwen3 0.6B",
+      "local-whisper-tiny",
+      "qwen3:0.6b",
+      "local-kokoro"
+    ],
+    "local-qwen-4b": [
+      "Local · Qwen3.5 4B",
+      "local-whisper-tiny",
+      "qwen3.5:4b",
+      "local-kokoro"
+    ],
+    "local-scripted": [
+      "Local speech + script · Recommended",
+      "local-whisper-tiny",
+      "scripted-emi-local",
+      "local-kokoro"
+    ]
+  }
+}

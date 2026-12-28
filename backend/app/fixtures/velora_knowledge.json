@@ -1,0 +1,195 @@
+{
+  "version": "velora-demo-v1",
+  "topics": {
+    "emi_reconciliation": {
+      "topic": "emi_reconciliation",
+      "category": "repayment_and_disputes",
+      "title": "Unposted EMI Debit & Reconciliation",
+      "product_scope": "velora_cash_emi",
+      "source_id": "velora-emi-reconciliation-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"
+      ],
+      "sections": [
+        "Unposted EMI Debit & Reconciliation"
+      ],
+      "business_rules": [
+        "Wait for reconciliation before paying again."
+      ]
+    },
+    "grievance_escalation": {
+      "topic": "grievance_escalation",
+      "category": "grievance_and_compliance",
+      "title": "Grievance Redressal & RBI Ombudsman Escalation",
+      "product_scope": "velora_cash_emi",
+      "source_id": "velora-grievance-escalation-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/legal-and-compliance.md"
+      ],
+      "sections": [
+        "Grievance Redressal & RBI Ombudsman Escalation"
+      ],
+      "business_rules": [
+        "Use only the simulated escalation channel."
+      ]
+    },
+    "loan_application": {
+      "topic": "loan_application",
+      "category": "product_and_onboarding",
+      "title": "Velora Cash Loan Application, Eligibility & KYC",
+      "product_scope": "velora_cash_emi",
+      "source_id": "velora-loan-application-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"
+      ],
+      "sections": [
+        "Velora Cash Loan Application, Eligibility & KYC"
+      ],
+      "business_rules": [
+        "Use the demo offer for eligibility."
+      ]
+    },
+    "charges_kfs": {
+      "topic": "charges_kfs",
+      "category": "fees_and_disclosures",
+      "title": "Charges, Penal Charges & Key Fact Statement (KFS)",
+      "product_scope": "velora_cash_emi",
+      "source_id": "velora-charges-kfs-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"
+      ],
+      "sections": [
+        "Charges, Penal Charges & Key Fact Statement (KFS)"
+      ],
+      "business_rules": [
+        "Check the KFS for applicable fees."
+      ]
+    },
+    "refund_date": {
+      "topic": "refund_date",
+      "category": "repayment_and_disputes",
+      "title": "Refund Timeline & No-Guaranteed-Date Policy",
+      "product_scope": "velora_cash_emi",
+      "source_id": "velora-refund-date-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"
+      ],
+      "sections": [
+        "Refund Timeline & No-Guaranteed-Date Policy"
+      ],
+      "business_rules": [
+        "Avoid promising a refund date."
+      ]
+    },
+    "fair_practices_code": {
+      "topic": "fair_practices_code",
+      "category": "compliance_and_governance",
+      "title": "Fair Practices Code & Penal Charges Governance",
+      "product_scope": "all_velora_loans",
+      "source_id": "velora-fair-practices-code-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/legal-and-compliance.md"
+      ],
+      "sections": [
+        "Fair Practices Code & Penal Charges Governance"
+      ],
+      "business_rules": [
+        "Explain the demo terms before acceptance."
+      ],
+      "guidance": {
+        "en-IN": "Explain the demo terms before acceptance.",
+        "hi-IN": "स्वीकृति से पहले डेमो की शर्तें समझाएँ।",
+        "hi-Latn": "Accept karne se pehle demo ki shartein samjhein."
+      }
+    },
+    "digital_lending_rbi": {
+      "topic": "digital_lending_rbi",
+      "category": "rbi_digital_lending",
+      "title": "RBI Digital Lending Directions, Cooling-Off & LSP/DLA Ecosystem",
+      "product_scope": "all_velora_loans",
+      "source_id": "velora-digital-lending-rbi-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/legal-and-compliance.md"
+      ],
+      "sections": [
+        "RBI Digital Lending Directions, Cooling-Off & LSP/DLA Ecosystem"
+      ],
+      "business_rules": [
+        "Check the demo KFS for cancellation options."
+      ],
+      "guidance": {
+        "en-IN": "Check the demo KFS for cancellation options.",
+        "hi-IN": "रद्द करने के विकल्प डेमो KFS में देखें।",
+        "hi-Latn": "Cancellation options demo KFS mein dekhein."
+      }
+    },
+    "foreclosure_and_repayment": {
+      "topic": "foreclosure_and_repayment",
+      "category": "repayment_and_closure",
+      "title": "AutoPay/eNACH, Foreclosure, Prepayment & NOC Closure",
+      "product_scope": "all_velora_loans",
+      "source_id": "velora-foreclosure-and-repayment-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md"
+      ],
+      "sections": [
+        "AutoPay/eNACH, Foreclosure, Prepayment & NOC Closure"
+      ],
+      "business_rules": [
+        "Request a demo payoff statement before early closure."
+      ],
+      "guidance": {
+        "en-IN": "Request a demo payoff statement before early closure.",
+        "hi-IN": "समय से पहले ऋण बंद करने के लिए डेमो बकाया विवरण माँगें।",
+        "hi-Latn": "Early closure ke liye demo payoff statement maangein."
+      }
+    },
+    "privacy_and_recovery": {
+      "topic": "privacy_and_recovery",
+      "category": "privacy_and_conduct",
+      "title": "Data Privacy & Recovery Agent Conduct Rules",
+      "product_scope": "all_velora_loans",
+      "source_id": "velora-privacy-and-recovery-v1",
+      "review_status": "synthetic",
+      "source_urls": [
+        "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/legal-and-compliance.md"
+      ],
+      "sections": [
+        "Data Privacy & Recovery Agent Conduct Rules"
+      ],
+      "business_rules": [
+        "Keep caller data private and offer a simulated handoff."
+      ],
+      "guidance": {
+        "en-IN": "Keep caller data private and offer a simulated handoff.",
+        "hi-IN": "जानकारी निजी रखें और डेमो प्रतिनिधि से बात करने का विकल्प दें।",
+        "hi-Latn": "Details private rakhein aur demo agent se baat karne ka option dein."
+      }
+    }
+  },
+  "sources": [
+    {
+      "title": "Velora Finserve demo rules",
+      "url": "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/business-rules.md",
+      "category": "demo"
+    },
+    {
+      "title": "Velora Finserve safeguards",
+      "url": "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/legal-and-compliance.md",
+      "category": "demo"
+    },
+    {
+      "title": "Velora Finserve reference guide",
+      "url": "https://github.com/Aacashh/Caller-Agent/blob/main/docs/velora-finserve/sources-and-conflicts.md",
+      "category": "demo"
+    }
+  ]
+}

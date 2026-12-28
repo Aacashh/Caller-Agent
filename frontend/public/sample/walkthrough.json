@@ -1,0 +1,134 @@
+[
+  {
+    "turn_id": "turn_0001",
+    "type": "stt.final",
+    "language": "en-IN",
+    "source": "stt",
+    "payload": {
+      "text": "My June EMI shows overdue and I am worried."
+    }
+  },
+  {
+    "turn_id": "turn_0001",
+    "type": "llm.reply_text",
+    "language": "en-IN",
+    "source": "llm",
+    "payload": {
+      "text": "This is the Velora Finserve demo. Could you share your demo name and code word?",
+      "active_branch": "unverified",
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0002",
+    "type": "stt.final",
+    "language": "hi-IN",
+    "source": "stt",
+    "payload": {
+      "text": "synth-aarav-01 kavach pass June check karo"
+    }
+  },
+  {
+    "turn_id": "turn_0002",
+    "type": "tool.outcome",
+    "language": "hi-Latn",
+    "source": "llm",
+    "payload": {
+      "tool_name": "verify_simulated_account",
+      "status": "verified",
+      "active_month": "2026-06",
+      "guardrail_blocked": false,
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0002",
+    "type": "tool.outcome",
+    "language": "hi-Latn",
+    "source": "llm",
+    "payload": {
+      "tool_name": "lookup_emi_record",
+      "status": "ok",
+      "active_month": "2026-06",
+      "guardrail_blocked": false,
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0002",
+    "type": "llm.reply_text",
+    "language": "hi-Latn",
+    "source": "llm",
+    "payload": {
+      "text": "June 2026 की EMI अभी overdue दिख रही है। उस महीने का कोई debit report नहीं हुआ है।",
+      "active_branch": "lookup_reconciliation",
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0003",
+    "type": "stt.final",
+    "language": "hi-IN",
+    "source": "stt",
+    "payload": {
+      "text": "Nahi, May wali EMI, June nahi — मेरा debit हो गया है।"
+    }
+  },
+  {
+    "turn_id": "turn_0003",
+    "type": "tool.outcome",
+    "language": "hi-IN",
+    "source": "llm",
+    "payload": {
+      "tool_name": "lookup_emi_record",
+      "status": "ok",
+      "active_month": "2026-05",
+      "guardrail_blocked": false,
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0003",
+    "type": "llm.reply_text",
+    "language": "hi-IN",
+    "source": "llm",
+    "payload": {
+      "text": "ठीक है, मई 2026 की किस्त। 4,500 रुपये कटने की सूचना है, लेकिन ऐप में अभी बकाया दिख रहा है। भुगतान दर्ज होने की पुष्टि बाकी है। जाँच पूरी होने तक इंतज़ार कीजिए। क्या मैं मई की किस्त के लिए डेमो शिकायत दर्ज करूँ?",
+      "active_branch": "consent_needed",
+      "confirmed_demo_reference": null
+    }
+  },
+  {
+    "turn_id": "turn_0004",
+    "type": "stt.final",
+    "language": "en-IN",
+    "source": "stt",
+    "payload": {
+      "text": "Yes, please file the simulated demo complaint."
+    }
+  },
+  {
+    "turn_id": "turn_0004",
+    "type": "tool.outcome",
+    "language": "en-IN",
+    "source": "llm",
+    "payload": {
+      "tool_name": "reconcile_or_create_complaint",
+      "status": "confirmed",
+      "active_month": "2026-05",
+      "guardrail_blocked": false,
+      "confirmed_demo_reference": "DEMO-EMI-202605-001"
+    }
+  },
+  {
+    "turn_id": "turn_0004",
+    "type": "llm.reply_text",
+    "language": "en-IN",
+    "source": "llm",
+    "payload": {
+      "text": "Your demo complaint is confirmed. Your reference is DEMO-EMI-202605-001.",
+      "active_branch": "complaint_confirmed",
+      "confirmed_demo_reference": "DEMO-EMI-202605-001"
+    }
+  }
+]

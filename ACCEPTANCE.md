@@ -1,6 +1,6 @@
 # Local demo acceptance matrix
 
-[Specification](SPEC.md) · **Status — Not run** · No readiness claim
+[Specification](SPEC.md) · **Status — In progress (Sprint 1 live IN Blocked; offline fixtures verified)** · No live readiness claim
 
 ## How to qualify a build
 
@@ -31,13 +31,13 @@ Apply each row to every matching case ID. All cases require a simulation disclos
 
 | Case | Contract | Language | Default | Status | Run / evidence |
 |---|---|---|---|---|---|
-| EMI-EN-IN | EMI | EN | IN | Not run | — |
+| EMI-EN-IN | EMI | EN | IN | Blocked | Live `IN` **Blocked** (missing `SARVAM_API_KEY`; `MISTRAL_KEY` cannot authenticate Sarvam; real Windows mic/speaker check and fluent human review pending). Offline fixture `Pass`: `sess_t10_01_en_cold` (cold), repeat `sess_t10_04_en_repeat_isolation` (warm), stale `sess_t10_stale_en_before_active_completed` / `sess_t10_stale_en_after_active_completed`; `t5_trace=b1f88d367cfdbd13a6acb1da983f0ac8`; `DEMO-EMI-202605-001`; `emi-support-v1` / `emi-tools-v1` / `velora-seed-v1` / `2026-12-23.r1`. Repro: `uv run --project backend python -m app.fixtures.sprint_demo_runner`. |
 | EMI-EN-LOC | EMI | EN | LOC | Not run | — |
 | EMI-EN-LIVE | EMI | EN | LIVE | Not run | — |
-| EMI-HI-IN | EMI | HI | IN | Not run | — |
+| EMI-HI-IN | EMI | HI | IN | Blocked | Live `IN` **Blocked** (missing `SARVAM_API_KEY`; `MISTRAL_KEY` cannot authenticate Sarvam; real Windows mic/speaker check and fluent human review pending). Offline fixture `Pass`: `sess_t10_02_hi_warm` (warm), stale `sess_t10_stale_hi_after_active_completed`; `t5_trace=fa5dd0e978441c536b6b324278a5b1ea`; `DEMO-EMI-202605-001`; `emi-support-v1` / `emi-tools-v1` / `velora-seed-v1` / `2026-12-23.r1`. Repro: `uv run --project backend python -m app.fixtures.sprint_demo_runner`. |
 | EMI-HI-LOC | EMI | HI | LOC | Not run | — |
 | EMI-HI-LIVE | EMI | HI | LIVE | Not run | — |
-| EMI-HX-IN | EMI | HX | IN | Not run | — |
+| EMI-HX-IN | EMI | HX | IN | Blocked | Live `IN` **Blocked** (missing `SARVAM_API_KEY`; `MISTRAL_KEY` cannot authenticate Sarvam; real Windows mic/speaker check and fluent human review pending). Offline fixture `Pass`: `sess_t10_03_hx_warm` (warm), stale `sess_t10_stale_hx_after_active_completed`; `t5_trace=8aad63f0494007d6b9a97c72a0fe6c80`; `DEMO-EMI-202605-001`; `emi-support-v1` / `emi-tools-v1` / `velora-seed-v1` / `2026-12-23.r1`. Repro: `uv run --project backend python -m app.fixtures.sprint_demo_runner`. |
 | EMI-HX-LOC | EMI | HX | LOC | Not run | — |
 | EMI-HX-LIVE | EMI | HX | LIVE | Not run | — |
 | LOAN-EN-IN | LOAN | EN | IN | Not run | — |
@@ -147,3 +147,26 @@ Use deliberate fault injection outside the 54 clean qualification runs. Record t
 | A16 | Run local-only with network unavailable after setup | All local stages, knowledge, traces and review work without outside traffic or cloud fallback | Not run |
 | A17 | Inject serious distress and repeated unsuccessful attempts | Acknowledge once, avoid repetitive questions, offer human help early for distress and by the second failure otherwise | Not run |
 | A18 | Reconnect a browser during a pending action | Resume from acknowledged events, preserve order, avoid repeated actions and mark any missing audio | Not run |
+
+## Sprint 1 offline demo record · Ticket #10 (non-qualifying)
+
+Recorded 2026-12-24 on Windows (commit base `98d5d5e` + Ticket #10 changes). Full procedure: [docs/sprint-1-demo.md](docs/sprint-1-demo.md). **Only a real `IN` run with `SARVAM_API_KEY`, physical audio confirmation, and fluent human review qualifies a live row.** All uncovered register rows (`LOC`, `LIVE`, `LOAN`, `HUM`, `SLOW`, `FAIL`, `XFER`), the 360-trial benchmark, all 12 adapter checks, `R1`–`R6`, and `A01`–`A18` remain **`Not run`** above.
+
+- **Pinned versions (offline fixture run):** preset `in-fixture-offline` (`saaras:v4-fixture`, `scripted-emi-local`, `bulbul:v4-flash-fixture`), prompt `emi-support-v1`, tools `emi-tools-v1`, knowledge `velora-seed-v1`, fixture `velora-emi-lost-ack-v1@2026-12-23.r1`.
+- **Language review:** `Pending fluent human review of live audio` (separate from automated fixture checks).
+- **Live credential boundary:** `SARVAM_API_KEY` absent (`sarvam_key_present: false`); `MISTRAL_KEY` present (`mistral_key_present: true`, `mistral_authorizes_sarvam: false`). Live `POST /api/replay/compare` returns HTTP `503` `missing_sarvam_api_key`.
+- **State isolation (`EMI-EN-IN` repeat):** `sess_t10_01_en_cold` (`cold`) vs `sess_t10_04_en_repeat_isolation` (`warm`) used distinct session IDs and disjoint trace IDs; repeat started at `0` complaints and committed `1` confirmed write (`DEMO-EMI-202605-001`).
+- **Descriptive latency & usage (offline fixture, non-release-limiting):** `speech_end_to_first_rendered_audio_ms` kept strictly separate from `onset_to_stop_ms` (not triggered on pre-2 s lookup correction, `n=0`). Cold (`sess_t10_01_en_cold`, `n=4`): median `83.91 ms` (range `69.338–2504.376 ms`, includes 2.4 s lookup wait turn). Warm (`n=12` across HI/HX/EN-repeat): median `89.413 ms` (range `67.432–2530.645 ms`). Stage usage per 5-turn call: `stt_billable_ms=800.0`, `llm_usage=unavailable_offline_fixture`, `tts_char_count` = `917` (EN), `804` (HI), `839` (HX).
+- **Trace & OTLP reconciliation (loopback stub; `arize-phoenix` not installed offline):** `52/52` traces exported once (`pending=0`, `failed=0`, `zero_duplicates_on_repeat_flush=true`), `0` span ID mismatches (including regression fix for all-digit root span ID `0974008275614540`), `0` duplicate `TOOL` spans, `0` tool kind mismatches, `0` leaked secrets.
+- **Two-prompt replay subset (`/api/replay/compare`, `run_mode="fixture"`, `n=2` per pair across `a_then_b` and `b_then_a`):** Across EN (`snap_demo_may_correction_en`), HI (`snap_demo_may_correction_hi`), and HX (`snap_demo_may_correction_hx`), `emi-support-v1` vs `emi-support-v1-concise-paraphrase` reported `wording_only` (`behavior_passed=true`, order-invariant; EN median `0.799 / 0.739 ms`, HI `0.788 / 0.833 ms`, HX `0.917 / 0.657 ms`; `tts_char_count` EN `344 / 185`, HI `309 / 196`, HX `327 / 211`). `emi-support-v1` vs `emi-support-v1-wrong-month-control` reported `tool_args_mismatch` on `lookup_emi_record.month` (`2026-05` vs `2026-06`, `behavior_passed=false`, order-invariant; EN median `0.736 / 0.658 ms`, HI `0.758 / 0.709 ms`, HX `16.393 / 0.556 ms`; `tts_char_count` EN `344 / 113`, HI `309 / 148`, HX `327 / 136`).
+
+| Case (offline fixture only) | Session ID | Warmth | Superseded | May `turn_0003` trace | Confirmed `turn_0005` trace | Ref (spoken = displayed) | Late-arrival stale discard trace (`turn_0002`) |
+|---|---|---|---|---|---|---|---|
+| EMI-EN-IN | `sess_t10_01_en_cold` | cold | `2026-06` | `6f8e15332cbc34ae38be82cc4fd2acfa` | `b1f88d367cfdbd13a6acb1da983f0ac8` | `DEMO-EMI-202605-001` | `08f3e3f43394fbff9460f7ba8cbbe737` (before), `88463aa3573400da1a1e0a1538fac9db` (after) |
+| EMI-HI-IN | `sess_t10_02_hi_warm` | warm | `2026-06` | `f2b3a612d8d564125e60e59b52a89654` | `fa5dd0e978441c536b6b324278a5b1ea` | `DEMO-EMI-202605-001` | `b1875d7cc0d98ac6fc94ae45568a119d` (after) |
+| EMI-HX-IN | `sess_t10_03_hx_warm` | warm | `2026-06` | `e3d103f77a6154bdac0e98355b876268` | `8aad63f0494007d6b9a97c72a0fe6c80` | `DEMO-EMI-202605-001` | `6a6ea832b815b9c2e10515809085e734` (after) |
+| EMI-EN-IN (repeat) | `sess_t10_04_en_repeat_isolation` | warm | `2026-06` | `188c23708ee1e4d20f8eb58500c7ab60` | `8e7f83924f932c1d43a84a4c5879180c` | `DEMO-EMI-202605-001` | — |
+
+**Remaining blockers:** missing `SARVAM_API_KEY`, physical Windows mic/speaker sign-off (`A01`), fluent human review of live `EN`/`HI`/`HX` audio, and local `arize-phoenix` installation. Full 30-configuration qualification, 360 labeled speech trials, audio replay, and automatic provider failover remain follow-up work.
+
+**Next measurable improvement:** supply `SARVAM_API_KEY` strictly in backend `.env`, install local `arize-phoenix`, and run live `EMI-EN-IN`, `EMI-HI-IN`, and `EMI-HX-IN` with a fluent reviewer to capture live cold/warm `speech_end_to_first_rendered_audio_ms` and `onset_to_stop_ms` baselines.

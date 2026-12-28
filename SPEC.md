@@ -1,4 +1,4 @@
-# Apollo Finvest inbound voice agent · Local demo specification
+# Velora Finserve inbound voice agent · Local demo specification
 
 **Draft for implementation planning** · Local simulation only · [Acceptance matrix](ACCEPTANCE.md)
 
@@ -126,9 +126,7 @@ Import externally prepared topics, Q&A and policy excerpts into a versioned loca
 
 **Knowledge seed for the demo**
 
-- [Apollo Cash journey](https://www.apollofinvest.com/#how) and [FAQ](https://www.apollofinvest.com/faq) describe in-app identity checks, offer review, AutoPay and e-signing. Guide applicants through the app. Avoid promises of approval, loan amount or disbursal time. The [app listing](https://play.google.com/store/apps/details?id=com.ApolloApp) and site differ on age and tenure. Defer to the actual offer.
-- Use the app repayment section for schedules, statements, repayment and early closure guidance. Refer charges to the KFS. For an unposted debit, seek reconciliation without advising a second payment or promising a refund date. See [terms §§9–11 and 15–16](https://www.apollofinvest.com/terms-of-use).
-- [Terms §24](https://www.apollofinvest.com/terms-of-use) and [customer support](https://www.apollofinvest.com/contact) describe in-app chat and grievanceredressal@apollofinvest.com. The 15-day no-response condition concerns escalation. It does not guarantee resolution. Distinguish an immediate demo handoff from formal escalation. Never submit a real request.
+Use the fictional [Velora Finserve business rules](docs/velora-finserve/business-rules.md) and [safeguards](docs/velora-finserve/legal-and-compliance.md). Follow the [reference guide](docs/velora-finserve/sources-and-conflicts.md) when records disagree. Never submit a real request.
 
 ### 5. Events, traces and inspection
 

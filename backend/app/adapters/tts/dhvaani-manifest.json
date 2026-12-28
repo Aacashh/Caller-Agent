@@ -1,0 +1,23 @@
+{
+  "_backend/LICENSE": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+  "_backend/zipvoice/__init__.py": "4e221d75a4b6581539366e7a49b6856bda71b8c7",
+  "_backend/zipvoice/bin/infer_zipvoice.py": "a71dc2ed2ded47975439efae371159ac08bf4aee",
+  "_backend/zipvoice/models/modules/scaling.py": "580402babfbfd510022fb8c7ce72c87b276f3b8f",
+  "_backend/zipvoice/models/modules/solver.py": "f4b9c4ee90046629264f26da1095921a2bed67c6",
+  "_backend/zipvoice/models/modules/zipformer.py": "8c00bd144dc7b5c82eec1330d010356d2eabd4ca",
+  "_backend/zipvoice/models/modules/zipformer_two_stream.py": "03dd05094070d8ae94a72b5774ed33fa9a0217e1",
+  "_backend/zipvoice/models/zipvoice.py": "24cbd2408f53754d76e2766e51951e2e52531a2c",
+  "_backend/zipvoice/models/zipvoice_dialog.py": "1137d5cebb135b128a0551bcf15c3825f296e01f",
+  "_backend/zipvoice/models/zipvoice_distill.py": "29481bd4dd0d4aa96268ab3672dbc528123f1727",
+  "_backend/zipvoice/tokenizer/tokenizer.py": "06a00a81990cf2baf297f1de6db7c85859a1666c",
+  "_backend/zipvoice/utils/checkpoint.py": "1b992ce7708a711dea6864d93716b71028e5ff1c",
+  "_backend/zipvoice/utils/common.py": "75a33d95e1526bdb7c73af8ac6afbcff034ee7aa",
+  "_backend/zipvoice/utils/feature.py": "da7ad5ab89f8bf8e67dabbf01fdf3fe7d0c79c9e",
+  "_backend/zipvoice/utils/infer.py": "1dcc9ca1086ea5fc3cff60eb9f0d4811e76a1de2",
+  "_backend/zipvoice/utils/tensorrt.py": "936b8ee0e37d550ce52fc39f2697d8a93b4492df",
+  "config.json": "1c672e1322925569d322ccbdcc6ad64ea9f36e88",
+  "model.json": "013bd157061a155827570f829f850e8ca6832a00",
+  "model.safetensors": "bfad0156ae12d94c70adf8c248365e137f8dbacc93e7455c469fc2060de165ce",
+  "modeling_dhvaani.py": "8eedb0bc7b317e586dcfd732a3cc532f0a17917c",
+  "tokens.txt": "f35d24dcec1a4b357eb894cb096b5db692d98c18"
+}

@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caller-Agent economics</title>
+<style>body{font:16px/1.5 system-ui;color:#153349;background:#f4f7f8;margin:4% auto;width:min(94%,1050px)}section,aside{background:white;padding:20px;border-radius:14px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}aside{align-self:start;position:sticky;top:10px}label,pair{display:flex;justify-content:space-between;gap:8px;margin:7px 0}input{width:95px;font:inherit;text-align:right;border:1px solid #cad8db;border-radius:5px}b,a,h3{color:#007362}strong{font-size:2em}small{display:block}i{display:block;background:#10a78c;height:6px;border-radius:5px}button{padding:8px}</style>
+<h1>Caller-Agent / India</h1>Monthly planning model · INR · before taxes · edit any field <button onclick="location.reload()">Reset</button>
+<main><section id="fields"></section><aside id="result"></aside></main>
+<p>One domestic leg. Enter mean carrier minutes after rounding each call up to 30 seconds. Zero extra minutes assumes exact pulses. Transfers include incremental staff and phone costs as one estimate. Peak is a traffic estimate, not queue sizing. Add capacity and redundancy after load tests. GPU scenario replaces both speech APIs only and assumes sufficient throughput and equal quality.</p>
+<p>Defaults use <a href="https://www.plivo.com/voice/pricing/in/">Plivo</a>, <a href="https://www.sarvam.ai/api-pricing">Sarvam PAYG</a>, <a href="https://aws.amazon.com/lightsail/pricing/">Lightsail $24 at assumed ₹90/$</a> and <a href="https://www.e2enetworks.com/gpus/nvidia-l4">E2E L4</a>. Workload, allowances and labor are examples. Excludes unentered charges, commitments and discounts. Refresh clears edits.</p>
+<script>
+const groups=[
+['Demand','Answered calls/month',10000,'AI minutes/call',3,'Extra rounding min/call',0,'Days/month',26,'Hours/day',10,'Peak / average',3],
+['Usage per AI minute','Carrier ₹/billed min',.38,'STT ₹/audio min',.49,'Audio min submitted',1,'TTS characters',300,'₹/1k characters',2,'Input tokens incl. history',4500,'₹/million input',10,'Output tokens',200,'₹/million output',25,'Other ₹/min',0],
+['Monthly fixed costs','CPU servers ₹',2160,'Number rental ₹',200,'DB, backups, logs, network ₹',1500,'Other fixed ₹',0],
+['People and setup','Setup hours',60,'Maintenance hours/month',6,'Loaded ₹/hour',1000,'Setup spread over months',12,'Transferred %',15,'Added ₹/transfer',20],
+['Speech GPU alternative','₹/GPU hour',49,'Hours/month per GPU',730,'GPU count',1,'Extra GPU ops ₹/month',0]]
+fields.innerHTML=groups.map(([h,...g])=>'<h3>'+h+'</h3>'+g.map((v,i)=>i%2?'':'<label>'+v+'<input type=number min=0 step=any value="'+g[i+1]+'"></label>').join('')).join('')
+function render(){
+let [n,d,r,days,h,p,t,s,a,c,y,u,j,v,k,o,f,b,l,z,q,w,e,m,x,g,G,H,N,O]=Array.from(document.querySelectorAll('input'),el=>Math.max(0,+el.value))
+let M=n*d,S=s*a+c*y/1000,L=(u*j+v*k)/1e6,F=f+b+l+z,A=F+M*(S+L+o)+n*(d+r)*t,B=G*H*N+O,T=A+w*e+q*e/Math.max(1,m)+n*x*g/100
+let money=x=>'₹'+x.toLocaleString('en-IN',{maximumFractionDigits:2}),row=(a,b)=>'<pair>'+a+'<b>'+b+'</b></pair>'
+result.innerHTML='<small>MONTHLY INFRASTRUCTURE + APIs</small><strong>'+money(A)+'</strong>'+row('Per answered call',n?money(A/n):'—')+row('AI minutes',M.toFixed(0))+row('Estimated peak simultaneous calls',Math.ceil(M*p/Math.max(1,days*h*60)))+'<hr>'+Object.entries({'Fixed':F,'Carrier':n*(d+r)*t,'Recognition':M*s*a,'Synthesis':M*c*y/1000,'Language model':M*L,'Other usage':M*o}).map(([name,val])=>row(name,money(val))+'<i style="width:'+100*val/(A||1)+'%"></i>').join('')+'<h3>Operating budget</h3>'+row('One-time setup',money(q*e))+row('Monthly maintenance',money(w*e))+row('Monthly transfers',money(n*x*g/100))+row('Monthly incl. spread setup',money(T))+row('First month incl. full setup',money(T+q*e-q*e/Math.max(1,m)))+'<h3>GPU vs speech APIs</h3>'+row('GPU infrastructure incl. retained APIs and GPU ops',money(A-M*S+B))+row('Break-even calls/month',S*d?Math.ceil(B/(S*d)):'—')
+}
+fields.oninput=render;render()
+</script>
